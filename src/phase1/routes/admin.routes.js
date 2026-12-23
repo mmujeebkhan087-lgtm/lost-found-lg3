@@ -1,0 +1,2 @@
+const express=require('express'); const {authenticate,allow}=require('../middleware/auth'); const {exportDisposalList}=require('../services/disposal-stream');
+const router=express.Router(); router.post('/admin/disposal/export',authenticate,allow('admin'),async(_req,res,next)=>{try{const result=await exportDisposalList();res.status(200).json({success:true,data:result});}catch(e){next(e);}}); module.exports=router;

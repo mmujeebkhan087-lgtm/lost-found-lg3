@@ -1,0 +1,29 @@
+{
+  "name": "campus-lost-and-found-api",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Section 307 LG-3 Campus Lost and Found backend API",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/phase1/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/phase1/server.js",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 test/sqlite-db.test.js",
+    "start:sqlite": "node --env-file-if-exists=.env src/phase1/server.js",
+    "dev:sqlite": "node --watch --env-file-if-exists=.env src/phase1/server.js",
+    "seed:sqlite": "node --env-file-if-exists=.env src/phase1/seed.js",
+    "test:sqlite": "node --env-file-if-exists=.env --test --test-concurrency=1 test/sqlite-db.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.4",
+    "multer": "^2.5.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  }
+}
